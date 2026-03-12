@@ -1,0 +1,10 @@
+# Web UI
+streamlit
+streamlit-audiorec
+
+# Speech-to-Text (Groq Whisper API — free)
+groq
+
+# Text-to-Speech (Edge-TTS — Swahili & Zulu voices)
+edge-tts
+

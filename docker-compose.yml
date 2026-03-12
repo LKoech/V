@@ -1,0 +1,20 @@
+services:
+  translator:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - GMI_API_KEY=${GMI_API_KEY}
+    volumes:
+      # Persist the Whisper model download (~3GB) across container restarts
+      - huggingface_cache:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  huggingface_cache:
